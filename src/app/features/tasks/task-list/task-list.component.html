@@ -1,0 +1,74 @@
+<section class="page-header">
+  <h1>Tasks</h1>
+  <a routerLink="/tasks/new" class="btn-outline">New task</a>
+</section>
+
+<section class="filters">
+  <input
+    type="search"
+    placeholder="Search by title, description, or assignee…"
+    [formControl]="search"
+    aria-label="Search tasks"
+  />
+
+  <select [formControl]="statusFilter" aria-label="Filter by status">
+    <option value="all">All statuses</option>
+    @for (s of statuses; track s) {
+      <option [value]="s">{{ statusLabels[s] }}</option>
+    }
+  </select>
+
+  <select [formControl]="sortKey" aria-label="Sort tasks">
+    <option value="updated-desc">Recently updated</option>
+    <option value="updated-asc">Oldest updated</option>
+    <option value="title-asc">Title A–Z</option>
+    <option value="priority">Priority</option>
+  </select>
+</section>
+
+@if (error()) {
+  <div class="alert alert-error">{{ error() }}</div>
+}
+
+@if (loading()) {
+  <div class="state">Loading tasks…</div>
+} @else if (tasks().length === 0) {
+  <div class="state empty">
+    <p>No tasks match the current filters.</p>
+    <a routerLink="/tasks/new" class="btn-outline">Create the first one</a>
+  </div>
+} @else {
+  <ul class="task-list" role="list">
+    @for (task of tasks(); track trackById($index, task)) {
+      <li class="task-row">
+        <div class="task-main">
+          <a class="task-title" [routerLink]="['/tasks', task.id]">{{ task.title }}</a>
+          <p class="task-meta muted">
+            <span>{{ task.assignee || 'Unassigned' }}</span>
+            <span class="dot">·</span>
+            <span class="priority" [attr.data-priority]="task.priority">
+              {{ priorityLabels[task.priority] }}
+            </span>
+            @if (task.dueDate) {
+              <span class="dot">·</span>
+              <span>Due {{ task.dueDate | date:'mediumDate' }}</span>
+            }
+          </p>
+        </div>
+
+        <div class="task-controls">
+          <app-status-badge [status]="task.status" />
+          <select
+            [value]="task.status"
+            (change)="onStatusChange(task, $event)"
+            aria-label="Change status"
+          >
+            @for (s of statuses; track s) {
+              <option [value]="s">{{ statusLabels[s] }}</option>
+            }
+          </select>
+        </div>
+      </li>
+    }
+  </ul>
+}

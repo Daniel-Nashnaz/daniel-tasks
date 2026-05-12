@@ -1,0 +1,56 @@
+@if (loading()) {
+  <div class="state">Loading…</div>
+} @else if (error()) {
+  <div class="alert alert-error">
+    {{ error() }}
+    <a routerLink="/tasks">Back to list</a>
+  </div>
+}
+
+@if (!loading() && !error() && task(); as t) {
+  <a routerLink="/tasks" class="back">← All tasks</a>
+
+  <article class="card detail">
+    <header class="detail-head">
+      <div>
+        <h1>{{ t.title }}</h1>
+        <p class="muted">
+          <app-status-badge [status]="t.status" />
+          <span class="dot">·</span>
+          <span class="priority" [attr.data-priority]="t.priority">
+            {{ priorityLabels[t.priority] }} priority
+          </span>
+        </p>
+      </div>
+      <div class="actions">
+        <a [routerLink]="['/tasks', t.id, 'edit']" class="btn-outline">Edit</a>
+        <button class="btn-danger" type="button" (click)="delete()" [disabled]="deleting()">
+          {{ deleting() ? 'Deleting…' : 'Delete' }}
+        </button>
+      </div>
+    </header>
+
+    <dl class="detail-grid">
+      <dt>Assignee</dt>
+      <dd>{{ t.assignee || 'Unassigned' }}</dd>
+
+      <dt>Due date</dt>
+      <dd>{{ t.dueDate ? (t.dueDate | date:'mediumDate') : '—' }}</dd>
+
+      <dt>Created</dt>
+      <dd>{{ t.createdAt | date:'medium' }}</dd>
+
+      <dt>Last updated</dt>
+      <dd>{{ t.updatedAt | date:'medium' }}</dd>
+    </dl>
+
+    <section class="detail-description">
+      <h2>Description</h2>
+      @if (t.description) {
+        <p>{{ t.description }}</p>
+      } @else {
+        <p class="muted">No description provided.</p>
+      }
+    </section>
+  </article>
+}

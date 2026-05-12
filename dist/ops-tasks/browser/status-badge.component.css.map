@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["angular:styles/component:css;e9040f029d5814f5df5a54c4016fbc4cb2da355c746a166fae8d40cb6a397318;C:/Users/danie/Projects/angular/src/app/shared/status-badge/status-badge.component.ts"],
+  "sourcesContent": ["\n    .badge {\n      display: inline-block;\n      padding: 0.15rem 0.55rem;\n      border-radius: 999px;\n      font-size: 0.78rem;\n      font-weight: 500;\n      border: 1px solid transparent;\n    }\n    .badge[data-status=\"todo\"] {\n      background: #eef0f3; color: var(--status-todo); border-color: #d8dde3;\n    }\n    .badge[data-status=\"in-progress\"] {\n      background: #fff5e0; color: var(--status-in-progress); border-color: #f1d99b;\n    }\n    .badge[data-status=\"done\"] {\n      background: #e6f4ea; color: var(--status-done); border-color: #b7dec1;\n    }\n  "],
+  "mappings": ";AACI,CAAC;AACC,WAAS;AACT,WAAS,QAAQ;AACjB,iBAAe;AACf,aAAW;AACX,eAAa;AACb,UAAQ,IAAI,MAAM;AACpB;AACA,CARC,KAQK,CAAC;AACL,cAAY;AAAS,SAAO,IAAI;AAAgB,gBAAc;AAChE;AACA,CAXC,KAWK,CAAC;AACL,cAAY;AAAS,SAAO,IAAI;AAAuB,gBAAc;AACvE;AACA,CAdC,KAcK,CAAC;AACL,cAAY;AAAS,SAAO,IAAI;AAAgB,gBAAc;AAChE;",
+  "names": []
+}

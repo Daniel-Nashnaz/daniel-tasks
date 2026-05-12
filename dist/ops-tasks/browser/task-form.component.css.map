@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/features/tasks/task-form/task-form.component.css"],
+  "sourcesContent": [".back {\n  display: inline-block;\n  margin-bottom: 0.75rem;\n  text-decoration: none;\n  color: var(--fg-muted);\n}\n\n.back:hover { color: var(--primary); }\n\nh1 { margin: 0 0 1rem; font-size: 1.4rem; }\n\n.row {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  gap: 1rem;\n}\n\n@media (max-width: 540px) {\n  .row { grid-template-columns: 1fr; }\n}\n\n.form-actions {\n  display: flex;\n  justify-content: flex-end;\n  gap: 0.5rem;\n  margin-top: 0.5rem;\n}\n\n.alert {\n  padding: 0.6rem 0.8rem;\n  border-radius: 6px;\n  margin-bottom: 1rem;\n}\n\n.alert-error {\n  background: #fdeceb;\n  color: var(--danger);\n  border: 1px solid #f5c2bd;\n}\n\n.state {\n  background: var(--surface);\n  border: 1px dashed var(--border);\n  border-radius: 8px;\n  padding: 2rem;\n  text-align: center;\n  color: var(--fg-muted);\n}\n"],
+  "mappings": ";AAAA,CAAC;AACC,WAAS;AACT,iBAAe;AACf,mBAAiB;AACjB,SAAO,IAAI;AACb;AAEA,CAPC,IAOI;AAAS,SAAO,IAAI;AAAY;AAErC;AAAK,UAAQ,EAAE,EAAE;AAAM,aAAW;AAAQ;AAE1C,CAAC;AACC,WAAS;AACT,yBAAuB,IAAI;AAC3B,OAAK;AACP;AAEA,OAAO,CAAC,SAAS,EAAE;AACjB,GAPD;AAOQ,2BAAuB;AAAK;AACrC;AAEA,CAAC;AACC,WAAS;AACT,mBAAiB;AACjB,OAAK;AACL,cAAY;AACd;AAEA,CAAC;AACC,WAAS,OAAO;AAChB,iBAAe;AACf,iBAAe;AACjB;AAEA,CAAC;AACC,cAAY;AACZ,SAAO,IAAI;AACX,UAAQ,IAAI,MAAM;AACpB;AAEA,CAAC;AACC,cAAY,IAAI;AAChB,UAAQ,IAAI,OAAO,IAAI;AACvB,iBAAe;AACf,WAAS;AACT,cAAY;AACZ,SAAO,IAAI;AACb;",
+  "names": []
+}

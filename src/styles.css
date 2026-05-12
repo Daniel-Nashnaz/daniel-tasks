@@ -1,0 +1,194 @@
+:root {
+  --fg: #0f172a;
+  --fg-muted: #64748b;
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --surface-hover: #f1f3f6;
+  --border: #e2e6ec;
+  --border-strong: #cbd2db;
+
+  /* Primary: neutral slate — confident, not shouty. */
+  --primary: #1f2937;
+  --primary-hover: #0f172a;
+  --primary-soft: #eef0f3;
+
+  /* Accent for links + focus rings — muted blue, not neon. */
+  --accent: #3b6cb4;
+  --accent-soft: rgba(59, 108, 180, 0.18);
+
+  /* Danger: warmer, less candy-red. */
+  --danger: #b1372d;
+  --danger-hover: #8e2c24;
+  --danger-soft: #fbeceb;
+
+  --status-todo: #475569;
+  --status-in-progress: #a7681b;
+  --status-done: #2f7d4a;
+  --priority-high: #b1372d;
+  --priority-medium: #a7681b;
+  --priority-low: #64748b;
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  color: var(--fg);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+a { color: var(--accent); }
+
+input, select, textarea, button {
+  font: inherit;
+  color: inherit;
+}
+
+input[type="text"],
+input[type="search"],
+input[type="date"],
+select,
+textarea {
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+textarea { resize: vertical; min-height: 5rem; }
+
+/* Default ("secondary") button — clean white, stronger border, soft shadow. */
+button {
+  cursor: pointer;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--fg);
+  padding: 0.5rem 0.95rem;
+  border-radius: 6px;
+  font-weight: 500;
+  box-shadow: var(--shadow-sm);
+  transition: background-color 120ms ease, border-color 120ms ease,
+              box-shadow 120ms ease, color 120ms ease;
+}
+
+button:hover:not(:disabled) {
+  background: var(--surface-hover);
+  border-color: #b9c1cc;
+}
+
+button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  border-color: var(--accent);
+}
+
+button:disabled { opacity: 0.55; cursor: not-allowed; box-shadow: none; }
+
+/* Primary — solid neutral dark, white text. */
+.btn-primary,
+button.btn-primary,
+a.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-primary:focus-visible {
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* Outline — for navigation CTAs ("New task", "Edit"). Quieter than primary. */
+.btn-outline,
+button.btn-outline,
+a.btn-outline {
+  background: var(--surface);
+  color: var(--fg);
+  border: 1px solid var(--border-strong);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.95rem;
+  border-radius: 6px;
+  font-weight: 500;
+  box-shadow: var(--shadow-sm);
+  transition: background-color 120ms ease, border-color 120ms ease,
+              box-shadow 120ms ease, color 120ms ease;
+}
+
+.btn-outline:hover:not(:disabled) {
+  background: var(--surface-hover);
+  border-color: #b9c1cc;
+  color: var(--fg);
+}
+
+.btn-outline:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  border-color: var(--accent);
+}
+
+/* Danger — outline by default, fills in only on hover. */
+.btn-danger {
+  background: var(--surface);
+  color: var(--danger);
+  border-color: var(--border-strong);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: var(--danger-soft);
+  color: var(--danger-hover);
+  border-color: #e7c1bc;
+}
+
+.btn-danger:focus-visible {
+  box-shadow: 0 0 0 3px rgba(177, 55, 45, 0.18);
+  border-color: var(--danger);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-bottom: 0.95rem;
+}
+
+.field label { font-weight: 500; }
+
+.field-error {
+  color: var(--danger);
+  font-size: 0.85rem;
+}
+
+.muted { color: var(--fg-muted); }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.4rem;
+  box-shadow: var(--shadow-md);
+}

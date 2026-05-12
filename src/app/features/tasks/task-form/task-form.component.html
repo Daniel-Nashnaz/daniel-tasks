@@ -1,0 +1,77 @@
+<a routerLink="/tasks" class="back">← All tasks</a>
+
+<h1>{{ editingId() ? 'Edit task' : 'New task' }}</h1>
+
+@if (loading()) {
+  <div class="state">Loading…</div>
+} @else {
+  @if (error()) {
+    <div class="alert alert-error">{{ error() }}</div>
+  }
+
+  <form class="card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="field">
+      <label for="title">Title *</label>
+      <input id="title" type="text" formControlName="title" autocomplete="off" />
+      @if (title.touched && title.errors) {
+        <small class="field-error">
+          @if (title.errors['required']) { Title is required. }
+          @else if (title.errors['minlength']) {
+            At least {{ title.errors['minlength'].requiredLength }} characters.
+          }
+          @else if (title.errors['maxlength']) { Too long. }
+        </small>
+      }
+    </div>
+
+    <div class="field">
+      <label for="description">Description</label>
+      <textarea id="description" formControlName="description" rows="4"></textarea>
+      @if (description.touched && description.errors?.['maxlength']) {
+        <small class="field-error">Description is too long.</small>
+      }
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label for="status">Status</label>
+        <select id="status" formControlName="status">
+          @for (s of statuses; track s) {
+            <option [value]="s">{{ statusLabels[s] }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="priority">Priority</label>
+        <select id="priority" formControlName="priority">
+          @for (p of priorities; track p) {
+            <option [value]="p">{{ priorityLabels[p] }}</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label for="assignee">Assignee</label>
+        <input id="assignee" type="text" formControlName="assignee" autocomplete="off" />
+      </div>
+
+      <div class="field">
+        <label for="dueDate">Due date</label>
+        <input id="dueDate" type="date" formControlName="dueDate" />
+        @if (dueDate.touched && dueDate.errors?.['pastDate']) {
+          <small class="field-error">Due date can't be in the past.</small>
+        }
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" (click)="cancel()" [disabled]="saving()">Cancel</button>
+      <button type="submit" class="btn-primary" [disabled]="saving()">
+        {{ saving() ? 'Saving…' : (editingId() ? 'Save changes' : 'Create task') }}
+      </button>
+    </div>
+  </form>
+}
